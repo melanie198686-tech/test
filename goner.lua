@@ -1,666 +1,610 @@
-local Global = (getgenv and getgenv()) or shared
-local Players = game:GetService("Players")
-local RunService = game:GetService("RunService")
-local Debris = game:GetService("Debris")
-local UserInputService = game:GetService("UserInputService")
 
-local PLAYER = Players.LocalPlayer
-local CHARACTER = PLAYER.Character
+-- Gui to Lua
+-- Version: 3.2
+-- By Avali
+-- Instances:
 
-if not CHARACTER then return end
-if CHARACTER.Name ~= "GelatekReanimate" then
-	warn("Not Reanimated (Character name is not GelatekReanimate)")
-	return
-end
-if game:FindFirstChildOfClass("TestService"):FindFirstChild("ScriptCheck") then
-	error("Script Running")
-end
+local ScreenGui = Instance.new('ScreenGui')
+local MainFrame = Instance.new('Frame')
+local Launch = Instance.new('TextButton')
+local Credits = Instance.new('TextLabel')
+local MadeBy = Instance.new('TextLabel')
 
-local getsynasset = getsynasset or getcustomasset or function() warn("no getcustomasset/getsynasset") end
-local Events = Global.TableOfEvents or {}
-Global.TableOfEvents = Events
-if Global.AntiScript then Global.AntiScript() end
+--Properties:
 
-local HUM = CHARACTER:FindFirstChildOfClass("Humanoid")
-local ROOT = CHARACTER:FindFirstChild("HumanoidRootPart")
-local HEAD = CHARACTER:FindFirstChild("Head")
-local TORSO = CHARACTER:FindFirstChild("Torso")
-local RIGHTARM = CHARACTER:FindFirstChild("Right Arm")
-local LEFTARM = CHARACTER:FindFirstChild("Left Arm")
-local RIGHTLEG = CHARACTER:FindFirstChild("Right Leg")
-local LEFTLEG = CHARACTER:FindFirstChild("Left Leg")
+ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild('PlayerGui')
 
-if not (HUM and ROOT and HEAD and TORSO and RIGHTARM and LEFTARM and RIGHTLEG and LEFTLEG) then
-	warn("Missing R6 parts on GelatekReanimate character.")
-	return
-end
+MainFrame.Name = 'MainFrame'
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+MainFrame.BorderColor3 = Color3.fromRGB(0, 0, 127)
+MainFrame.Position = UDim2.new(0.534653485, 0, 0.601489663, 0)
+MainFrame.Size = UDim2.new(0, 269, 0, 188)
 
-local ROOTJOINT = ROOT:FindFirstChild("RootJoint")
-local NECK = TORSO:FindFirstChild("Neck")
-local RIGHTSHOULDER = TORSO:FindFirstChild("Right Shoulder")
-local LEFTSHOULDER = TORSO:FindFirstChild("Left Shoulder")
-local RIGHTHIP = TORSO:FindFirstChild("Right Hip")
-local LEFTHIP = TORSO:FindFirstChild("Left Hip")
+Launch.Name = 'Launch'
+Launch.Parent = MainFrame
+Launch.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+Launch.Position = UDim2.new(0, 0, 0.25, 0)
+Launch.Size = UDim2.new(0, 269, 0, 111)
+Launch.Font = Enum.Font.SciFi
+Launch.Text = 'Launch'
+Launch.TextColor3 = Color3.fromRGB(0, 0, 0)
+Launch.TextSize = 14.000
+Launch.MouseButton1Down:connect(function()
+    MainFrame:Destroy()
+    local ScreenGui = Instance.new('ScreenGui')
+    local Frame = Instance.new('Frame')
+    local Name = Instance.new('TextLabel')
+    local Credits = Instance.new('TextLabel')
+    local e1x1x1x1Message = Instance.new('TextButton')
+    local e1x1x1x1Music = Instance.new('TextButton')
+    local e1x1x1x1Laugh = Instance.new('TextButton')
+    local DayToNight = Instance.new('TextButton')
+    local e666 = Instance.new('TextButton')
+    local EpicSaxGuy = Instance.new('TextButton')
+    local Disc0 = Instance.new('TextButton')
+    local e2006Theme = Instance.new('TextButton')
+    local ForceField = Instance.new('TextButton')
 
-local MOUSEPOS = ROOT.Position
+    --Properties:
 
-local IT = Instance.new
-local CF = CFrame.new
-local VT = Vector3.new
-local RAD = math.rad
-local C3 = Color3.new
-local UD2 = UDim2.new
-local BRICKC = BrickColor.new
-local ANGLES = CFrame.Angles
-local EULER = CFrame.fromEulerAnglesXYZ
-local COS = math.cos
-local ACOS = math.acos
-local SIN = math.sin
-local ASIN = math.asin
-local ABS = math.abs
-local MRANDOM = math.random
-local FLOOR = math.floor
+    ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild('PlayerGui')
+    ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 
-local Mouse = PLAYER:GetMouse()
-local MOUSE = Mouse
-local SINE = 0
-local ANIM_SPEED = 3
-local FRAME_SPEED = 1 / 60
-local CHANGE = 2 / ANIM_SPEED
-local DAMAGEMULTIPLIER = 1
-local ANIM = "Idle"
-local KEYHOLD = false
-local MOUSEHOLD = false
-local ATTACKING = false
-local SUBMERGED = false
+    Frame.Parent = ScreenGui
+    Frame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    Frame.Position = UDim2.new(0.382171214, 0, 0.328530252, 0)
+    Frame.Size = UDim2.new(0, 378, 0, 250)
 
-local Effects = IT("Folder", CHARACTER)
-Effects.Name = "FXFolder"
+    Name.Name = 'Name'
+    Name.Parent = Frame
+    Name.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+    Name.Size = UDim2.new(0, 378, 0, 25)
+    Name.Font = Enum.Font.GothamBold
+    Name.Text = '1x1x1x1 Gui'
+    Name.TextColor3 = Color3.fromRGB(0, 0, 0)
+    Name.TextScaled = true
+    Name.TextSize = 14.000
+    Name.TextWrapped = true
 
-local ROOTC0 = CF(0, 0, 0) * ANGLES(RAD(-90), RAD(0), RAD(180))
-local NECKC0 = CF(0, 1, 0) * ANGLES(RAD(-90), RAD(0), RAD(180))
-local RIGHTSHOULDERC0 = CF(-0.5, 0, 0) * ANGLES(RAD(0), RAD(90), RAD(0))
-local LEFTSHOULDERC0 = CF(0.5, 0, 0) * ANGLES(RAD(0), RAD(-90), RAD(0))
+    Credits.Name = 'Credits'
+    Credits.Parent = Frame
+    Credits.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+    Credits.Position = UDim2.new(0, 0, 0.912, 0)
+    Credits.Size = UDim2.new(0, 378, 0, 22)
+    Credits.Font = Enum.Font.GothamBold
+    Credits.Text = 'By ChipsBBQexe'
+    Credits.TextColor3 = Color3.fromRGB(0, 0, 0)
+    Credits.TextScaled = true
+    Credits.TextSize = 14.000
+    Credits.TextWrapped = true
 
--- Heartbeat Scheduler
-local ArtificialHB = IT("BindableEvent", script)
-ArtificialHB.Name = "ArtificialHB"
-local frame = FRAME_SPEED
-local tf = 0
-local allowframeloss = false
-local tossremainder = false
-ArtificialHB:Fire()
+    e1x1x1x1Message.Name = 'e1x1x1x1Message'
+    e1x1x1x1Message.Parent = Frame
+    e1x1x1x1Message.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+    e1x1x1x1Message.Position = UDim2.new(0.0714285746, 0, 0.216000006, 0)
+    e1x1x1x1Message.Size = UDim2.new(0, 79, 0, 31)
+    e1x1x1x1Message.Font = Enum.Font.GothamBold
+    e1x1x1x1Message.Text = '1x1x1x1 Message'
+    e1x1x1x1Message.TextColor3 = Color3.fromRGB(0, 0, 0)
+    e1x1x1x1Message.TextScaled = true
+    e1x1x1x1Message.TextSize = 14.000
+    e1x1x1x1Message.TextWrapped = true
+    e1x1x1x1Message.MouseButton1Down:connect(function()
+        while true do
+            wait(12) --set this to how much time between messages
+            msg = Instance.new('Hint')
+            msg.Parent = game.Workspace
+            msg.Text =
+                '1x1x1x1: MUHAWHAWHAW! NOOBS! I HAVE RETURNED FOR MY REVENGE!'
+            wait(6)
+            msg:remove()
+            wait(3)
+            msg = Instance.new('Message')
+            msg.Parent = game.Workspace
+            msg.Text = '1x1x1x1: NOW YOU WILL ALL PARISH IN MY FIRE OF DOOM!'
+            wait(6)
+            msg:remove()
+            wait(3)
+            msg = Instance.new('Message')
+            msg.Parent = game.Workspace
+            msg.Text = '1x1x1x1: I WILL DESTROY YOU ALL! YOU ARE WORTHLESS!'
+            wait(6)
+            msg:remove()
+            wait(3)
+            msg = Instance.new('Message')
+            msg.Parent = game.Workspace
+            msg.Text = '1x1x1x1: YOU WILL NOT LIVE THROUGH MY DEADLY ATTACKS!'
+            wait(6)
+            msg:remove()
+            wait(3)
+            msg = Instance.new('Message')
+            msg.Parent = game.Workspace
+            msg.Text = '1x1x1x1: I MIGHT AS WELL CLONE YOU INTO BOTS!'
+            wait(6)
+            msg:remove()
+            wait(3)
+            msg = Instance.new('Message')
+            msg.Parent = game.Workspace
+            msg.Text =
+                '1x1x1x1: AND THEN THOSE BOTS WILL DESTROY ROBLOX! HAHAHAHAHA!'
+            wait(6)
+            msg:remove()
+            wait(3)
+            msg = Instance.new('Message')
+            msg.Parent = game.Workspace
+            msg.Text = "1x1x1x1: YOU CAN'T STOP ME! THERES NOTHING YOU CAN DO!"
+            wait(6)
+            msg:remove()
+        end
+    end)
+    e1x1x1x1Music.Name = 'e1x1x1x1Music'
+    e1x1x1x1Music.Parent = Frame
+    e1x1x1x1Music.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+    e1x1x1x1Music.Position = UDim2.new(0.0714285746, 0, 0.436000019, 0)
+    e1x1x1x1Music.Size = UDim2.new(0, 79, 0, 31)
+    e1x1x1x1Music.Font = Enum.Font.GothamBold
+    e1x1x1x1Music.Text = '1x1x1x1 Music'
+    e1x1x1x1Music.TextColor3 = Color3.fromRGB(0, 0, 0)
+    e1x1x1x1Music.TextScaled = true
+    e1x1x1x1Music.TextSize = 14.000
+    e1x1x1x1Music.TextWrapped = true
+    e1x1x1x1Music.MouseButton1Down:connect(function()
+        --Made by Servano
 
-table.insert(Events, RunService.Heartbeat:Connect(function(s, p)
-	tf = tf + s
-	if tf >= frame then
-		if allowframeloss then
-			ArtificialHB:Fire()
-		else
-			for i = 1, math.floor(tf / frame) do
-				ArtificialHB:Fire()
-			end
-		end
-		if tossremainder then
-			tf = 0
-		else
-			tf = tf - frame * math.floor(tf / frame)
-		end
-	end
-end))
+        local s = Instance.new('Sound')
 
-function Swait(NUMBER)
-	if NUMBER == 0 or NUMBER == nil then
-		ArtificialHB.Event:Wait()
-	else
-		for i = 1, NUMBER do
-			ArtificialHB.Event:Wait()
-		end
-	end
-end
+        s.Name = 'Sound'
+        s.SoundId = 'http://www.roblox.com/asset/?id=27697743'
+        s.Volume = 1
+        s.Pitch = 3
+        s.Looped = true
+        s.archivable = false
 
--- Clerp
-function QuaternionFromCFrame(cf)
-	local mx, my, mz, m00, m01, m02, m10, m11, m12, m20, m21, m22 = cf:components()
-	local trace = m00 + m11 + m22
-	if trace > 0 then 
-		local s = math.sqrt(1 + trace)
-		local recip = 0.5 / s
-		return (m21 - m12) * recip, (m02 - m20) * recip, (m10 - m01) * recip, s * 0.5
-	else
-		local i = 0
-		if m11 > m00 then i = 1 end
-		if m22 > (i == 0 and m00 or m11) then i = 2 end
-		if i == 0 then
-			local s = math.sqrt(m00 - m11 - m22 + 1)
-			local recip = 0.5 / s
-			return 0.5 * s, (m10 + m01) * recip, (m20 + m02) * recip, (m21 - m12) * recip
-		elseif i == 1 then
-			local s = math.sqrt(m11 - m22 - m00 + 1)
-			local recip = 0.5 / s
-			return (m01 + m10) * recip, 0.5 * s, (m21 + m12) * recip, (m02 - m20) * recip
-		elseif i == 2 then
-			local s = math.sqrt(m22 - m00 - m11 + 1)
-			local recip = 0.5 / s 
-			return (m02 + m20) * recip, (m12 + m21) * recip, 0.5 * s, (m10 - m01) * recip
-		end
-	end
-end
+        s.Parent = game.Workspace
 
-function QuaternionToCFrame(px, py, pz, x, y, z, w)
-	local xs, ys, zs = x + x, y + y, z + z
-	local wx, wy, wz = w * xs, w * ys, w * zs
-	local xx, xy, xz = x * xs, x * ys, x * zs
-	local yy, yz, zz = y * ys, y * zs, z * zs
-	return CFrame.new(px, py, pz, 1 - (yy + zz), xy - wz, xz + wy, xy + wz, 1 - (xx + zz), yz - wx, xz - wy, yz + wx, 1 - (xx + yy))
-end
+        wait(1)
 
-function QuaternionSlerp(a, b, t)
-	local cosTheta = a[1] * b[1] + a[2] * b[2] + a[3] * b[3] + a[4] * b[4]
-	local startInterp, finishInterp
-	if cosTheta >= 0.0001 then
-		if (1 - cosTheta) > 0.0001 then
-			local theta = ACOS(cosTheta)
-			local invSinTheta = 1 / SIN(theta)
-			startInterp = SIN((1 - t) * theta) * invSinTheta
-			finishInterp = SIN(t * theta) * invSinTheta
-		else
-			startInterp = 1 - t
-			finishInterp = t
-		end
-	else
-		if (1 + cosTheta) > 0.0001 then
-			local theta = ACOS(-cosTheta)
-			local invSinTheta = 1 / SIN(theta)
-			startInterp = SIN((t - 1) * theta) * invSinTheta
-			finishInterp = SIN(t * theta) * invSinTheta
-		else
-			startInterp = t - 1
-			finishInterp = t
-		end
-	end
-	return a[1] * startInterp + b[1] * finishInterp, a[2] * startInterp + b[2] * finishInterp, a[3] * startInterp + b[3] * finishInterp, a[4] * startInterp + b[4] * finishInterp
-end
+        s:play()
+    end)
+    e1x1x1x1Laugh.Name = 'e1x1x1x1Laugh'
+    e1x1x1x1Laugh.Parent = Frame
+    e1x1x1x1Laugh.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+    e1x1x1x1Laugh.Position = UDim2.new(0.0714285746, 0, 0.648000002, 0)
+    e1x1x1x1Laugh.Size = UDim2.new(0, 79, 0, 34)
+    e1x1x1x1Laugh.Font = Enum.Font.GothamBold
+    e1x1x1x1Laugh.Text = '1x1x1x1 Laugh'
+    e1x1x1x1Laugh.TextColor3 = Color3.fromRGB(0, 0, 0)
+    e1x1x1x1Laugh.TextScaled = true
+    e1x1x1x1Laugh.TextSize = 14.000
+    e1x1x1x1Laugh.TextWrapped = true
+    e1x1x1x1Laugh.MouseButton1Down:connect(function()
+        --Made by Servano
 
-function Clerp(a, b, t)
-	local qa = {QuaternionFromCFrame(a)}
-	local qb = {QuaternionFromCFrame(b)}
-	local ax, ay, az = a.x, a.y, a.z
-	local bx, by, bz = b.x, b.y, b.z
-	local _t = 1 - t
-	return QuaternionToCFrame(_t * ax + t * bx, _t * ay + t * by, _t * az + t * bz, QuaternionSlerp(qa, qb, t))
-end
+        local s = Instance.new('Sound')
 
--- Functions
-function NewSound(TABLE)
-	local ID = "rbxassetid://"..(TABLE.ID or 0)
-	if ID ~= "rbxassetid://0" then
-		local SOUND = IT("Sound", TABLE.PARENT or ROOT)
-		SOUND.SoundId = ID
-		SOUND.Volume = TABLE.VOLUME or 0.5
-		SOUND.Pitch = TABLE.PITCH or 1
-		SOUND.Looped = TABLE.LOOP or false
-		SOUND.MaxDistance = TABLE.MAXDISTANCE or 100
-		SOUND.EmitterSize = TABLE.EMITTERSIZE or 10
-		SOUND.PlayOnRemove = TABLE.PLAYONREMOVE or false
-		if (TABLE.DOESDEBRIS or true) and (TABLE.PLAYING or true) and not SOUND.Looped then
-			Debris:AddItem(SOUND, SOUND.TimeLength + 5)
-		end
-		if TABLE.PLAYING or true then SOUND:Play() end
-		return SOUND
-	end
-end
+        s.Name = 'Sound'
+        s.SoundId = 'http://www.roblox.com/asset/?id=35935204'
+        s.Volume = 1
+        s.Pitch = 0.9
+        s.Looped = true
+        s.archivable = false
 
-function CreatePart(FORMFACTOR, PARENT, MATERIAL, REFLECTANCE, TRANSPARENCY, BRICKCOLOR, NAME, SIZE, ANCHOR)
-	local NEWPART = IT("Part")
-	NEWPART.Reflectance = REFLECTANCE
-	NEWPART.Transparency = TRANSPARENCY
-	NEWPART.CanCollide = false
-	NEWPART.Locked = true
-	NEWPART.Anchored = ANCHOR ~= false
-	NEWPART.BrickColor = BRICKC(tostring(BRICKCOLOR))
-	NEWPART.Name = NAME
-	NEWPART.Size = SIZE
-	NEWPART.Position = ROOT.Position
-	NEWPART.Material = MATERIAL
-	NEWPART.Parent = PARENT
-	return NEWPART
-end
+        s.Parent = game.Workspace
 
-function Raycast(POSITION, DIRECTION, RANGE, TABLE)
-	local Ignore = ((type(TABLE) == "table" and TABLE) or {TABLE})
-	local RayParams = RaycastParams.new()
-	RayParams.FilterType = Enum.RaycastFilterType.Exclude
-	RayParams.FilterDescendantsInstances = Ignore
-	return workspace:Raycast(POSITION, DIRECTION * RANGE, RayParams)
-end
+        wait(1)
 
-function CameraShake(AREA,RANGE,SHAKE,TIMER)
-	for index, CHILD in pairs(workspace:GetChildren()) do
-		if CHILD:FindFirstChildOfClass("Humanoid") then
-			local HUMAN = CHILD:FindFirstChildOfClass("Humanoid")
-			local ROOT2 = HUMAN.Torso
-			if ROOT2 and Players:GetPlayerFromCharacter(CHILD) then
-				if (ROOT2.Position - AREA).Magnitude <= RANGE then
-					local CAMSHAKE = script:FindFirstChild("CamShake")
-					if CAMSHAKE then
-						if CHILD:FindFirstChild("CamShake") then
-							Debris:AddItem(CHILD:FindFirstChild("CamShake"),0.05)
-						end
-						local CLONE = CAMSHAKE:Clone()
-						CLONE.Parent = CHILD
-						Instance.new("NumberValue", CLONE).Value = TIMER
-						Instance.new("NumberValue", CLONE).Value = SHAKE
-						CLONE.Disabled = false
-						Debris:AddItem(CLONE, 15)
-					end
-				end
-			end
-		end
-	end
-end
+        s:play()
+    end)
+    DayToNight.Name = 'DayToNight'
+    DayToNight.Parent = Frame
+    DayToNight.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+    DayToNight.Position = UDim2.new(0.388888896, 0, 0.216000006, 0)
+    DayToNight.Size = UDim2.new(0, 83, 0, 31)
+    DayToNight.Font = Enum.Font.GothamBold
+    DayToNight.Text = 'Night'
+    DayToNight.TextColor3 = Color3.fromRGB(0, 0, 0)
+    DayToNight.TextScaled = true
+    DayToNight.TextSize = 14.000
+    DayToNight.TextWrapped = true
+    DayToNight.MouseButton1Down:connect(function()
+        while true do
+            print('Loop cycle start')
+            game.Lighting.TimeOfDay = '18:00:00'
+            wait(0.5)
+        end
+    end)
+    e666.Name = 'e666'
+    e666.Parent = Frame
+    e666.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+    e666.Position = UDim2.new(0.388888896, 0, 0.43599999, 0)
+    e666.Size = UDim2.new(0, 83, 0, 31)
+    e666.Font = Enum.Font.GothamBold
+    e666.Text = '666'
+    e666.TextColor3 = Color3.fromRGB(0, 0, 0)
+    e666.TextScaled = true
+    e666.TextSize = 14.000
+    e666.TextWrapped = true
+    e666.MouseButton1Down:connect(function()
+        for i, v in next, workspace:children('') do
+            if v:IsA('BasePart') then
+                me = v
+                bbg = Instance.new('BillboardGui', me)
+                bbg.Name = 'stuf'
+                bbg.Adornee = me
+                bbg.Size = UDim2.new(2.5, 0, 2.5, 0)
+                --bbg.StudsOffset=Vector3.new(0,2,0)
+                tlb = Instance.new('TextLabel')
+                tlb.Text = '666 666 666 666 666 666'
+                tlb.Font = 'SourceSansBold'
+                tlb.FontSize = 'Size48'
+                tlb.TextColor3 = Color3.new(1, 0, 0)
+                tlb.Size = UDim2.new(1.25, 0, 1.25, 0)
+                tlb.Position = UDim2.new(-0.125, -22, -1.1, 0)
+                tlb.BackgroundTransparency = 1
+                tlb.Parent = bbg
+            end
+        end
+        function xds(dd)
+            for i, v in next, dd:children('') do
+                if v:IsA('BasePart') then
+                    v.BrickColor = BrickColor.new('Really black')
+                    v.TopSurface = 'Smooth'
+                    v.BottomSurface = 'Smooth'
+                    s = Instance.new('SelectionBox', v)
+                    s.Adornee = v
+                    s.Color = BrickColor.new('Really red')
+                    a = Instance.new('PointLight', v)
+                    a.Color = Color3.new(1, 0, 0)
+                    a.Range = 15
+                    a.Brightness = 5
+                    f = Instance.new('Fire', v)
+                    f.Size = 19
+                    f.Heat = 22
+                end
+                game.Lighting.TimeOfDay = 0
+                game.Lighting.Brightness = 0
+                game.Lighting.ShadowColor = Color3.new(0, 0, 0)
+                game.Lighting.Ambient = Color3.new(1, 0, 0)
+                game.Lighting.FogEnd = 200
+                game.Lighting.FogColor = Color3.new(0, 0, 0)
+                local dec = 'http://www.roblox.com/asset/?id=19399245'
+                local fac = {
+                    'Front',
+                    'Back',
+                    'Left',
+                    'Right',
+                    'Top',
+                    'Bottom',
+                }
+                --coroutine.wrap(function()
+                --for ,_ in pairs(fac) do
+                --local ddec = Instance.new("Decal", v)
+                --ddec.Face =
+                --ddec.Texture = dec
+                --end end)()
+                if #(v:GetChildren()) > 0 then
+                    xds(v)
+                end
+            end
+        end
+        xds(game.Workspace)
+    end)
+    EpicSaxGuy.Name = 'EpicSaxGuy'
+    EpicSaxGuy.Parent = Frame
+    EpicSaxGuy.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+    EpicSaxGuy.Position = UDim2.new(0.388888896, 0, 0.648000002, 0)
+    EpicSaxGuy.Size = UDim2.new(0, 83, 0, 34)
+    EpicSaxGuy.Font = Enum.Font.GothamBold
+    EpicSaxGuy.Text = 'Epic Sax Guy'
+    EpicSaxGuy.TextColor3 = Color3.fromRGB(0, 0, 0)
+    EpicSaxGuy.TextScaled = true
+    EpicSaxGuy.TextSize = 14.000
+    EpicSaxGuy.TextWrapped = true
+    EpicSaxGuy.MouseButton1Down:connect(function()
+        --Made by Servano
 
-function OofOuchBlood(LOCATION,TO,AMOUNT)
-	local P = CreatePart(3, Effects, "Granite", 0, 1, "Pearl", "Blood", VT(0,0,0), true)
-	P.CFrame = CF(LOCATION,TO)
-	local BLOOD = IT("ParticleEmitter")
-	BLOOD.Speed = NumberRange.new(10, 35)
-	BLOOD.Rotation = NumberRange.new(0, 360)
-	BLOOD.Color = ColorSequence.new(Color3.new(1, 0, 0),Color3.new(0.490196, 0.0156863, 0.0156863))
-	BLOOD.Enabled = false
-	BLOOD.LightEmission = 0.5
-	BLOOD.Texture = "rbxassetid://387288028"
-	BLOOD.Transparency = NumberSequence.new(0.4375,0.7472527027130127,0.8626373410224915,0.9450549483299255,1)
-	BLOOD.Size = NumberSequence.new(0,1.187499761581421,1.3124996423721313,1.4375001192092896,2.249999523162842,3.125,4.625)
-	BLOOD.Acceleration = Vector3.new(0, -35, 0)
-	BLOOD.Drag = 5
-	BLOOD.EmissionDirection = Enum.NormalId.Front
-	BLOOD.Lifetime = NumberRange.new(1, 2)
-	BLOOD.Rate = 999
-	BLOOD.RotSpeed = NumberRange.new(-5, 5)
-	BLOOD.SpreadAngle = Vector2.new(35, 35)
-	BLOOD.VelocitySpread = 35
-	BLOOD.Parent = P
-	BLOOD:Emit(AMOUNT)
-	Debris:AddItem(P,2)
-end
+        local s = Instance.new('Sound')
 
-function SpawnPuddle(POSITION,IGNR,GOO)
-	local Result = Raycast(POSITION, CF(POSITION,POSITION-Vector3.new(0,1,0)).lookVector, 12, {IGNR,CHARACTER})
-	if Result and Result.Instance then
-		coroutine.resume(coroutine.create(function()
-			local GOREPART = CreatePart(3, Effects, "Slate", 0, 1, "Pearl", "Gore", VT(3,0,3), true)
-			local SURFACE = script:FindFirstChild("PuddleSurface")
-			if SURFACE then
-				local S_CLONE = SURFACE:Clone()
-				S_CLONE.Parent = GOREPART
-				if GOO then
-					S_CLONE.Image.ImageColor3 = C3(0,0,0)
-				end
-			end
-			GOREPART.CFrame = CFrame.new(Result.Position, Result.Position + Result.Normal)*CFrame.Angles(math.rad(-90),math.rad(math.random(0,360)),0)
-			for i = 1, math.random(25,65) do
-				Swait()
-				GOREPART.Size = GOREPART.Size + Vector3.new(0.1,0,0.1)
-			end
-			task.wait(math.random(10,25)/50)
-			for i = 1, 25 do
-				Swait()
-				if GOREPART:FindFirstChild("Decal") then
-					GOREPART.Decal.Transparency = GOREPART.Decal.Transparency + 1/25
-				end
-			end
-			GOREPART:Destroy()
-		end))
-	end
-end
+        s.Name = 'Sound'
+        s.SoundId = 'http://www.roblox.com/asset/?id=358776516'
+        s.Volume = 1
+        s.Pitch = 1
+        s.Looped = true
+        s.archivable = false
 
-function Dismember(MAN,DOWHAT)
-	if MAN:FindFirstChildOfClass("Humanoid") then
-		MAN:BreakJoints()
-	end
-end
+        s.Parent = game.Workspace
 
-function Speak(ID)
-	local S = NewSound({ID = ID,PARENT = HEAD,VOLUME = 6,PITCH = 1,LOOP = false,MAXDISTANCE = 300,EMITTERSIZE = 35,PLAYING = false,PLAYONREMOVE = false,DOESDEBRIS = true})
-	local CS = script:FindFirstChild("ChorusSoundEffect")
-	if CS then CS:Clone().Parent = S end
-	local P = script:FindFirstChild("Pitch")
-	if P then P:Clone().Parent = S end
-	S:Play()
-	Debris:AddItem(S,S.TimeLength+5)
-end
+        wait(1)
 
--- Character Setup
-local ARMOR = IT("Model",CHARACTER)
-ARMOR.Name = "Goner"
-HEAD.Size = VT(1,1,1)
-NECK.Parent = TORSO
+        s:play()
+    end)
+    Disc0.Name = 'Disc0'
+    Disc0.Parent = Frame
+    Disc0.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+    Disc0.Position = UDim2.new(0.693121672, 0, 0.216000006, 0)
+    Disc0.Size = UDim2.new(0, 89, 0, 31)
+    Disc0.Font = Enum.Font.GothamBold
+    Disc0.Text = 'Disco'
+    Disc0.TextColor3 = Color3.fromRGB(0, 0, 0)
+    Disc0.TextScaled = true
+    Disc0.TextSize = 14.000
+    Disc0.TextWrapped = true
+    Disc0.MouseButton1Down:connect(function()
+        while true do
+            game.Lighting.Ambient = Color3.new(
+                math.random(),
+                math.random(),
+                math.random()
+            )
+            wait(0.25)
+        end
+    end)
+    e2006Theme.Name = 'e2006Theme'
+    e2006Theme.Parent = Frame
+    e2006Theme.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+    e2006Theme.Position = UDim2.new(0.693121672, 0, 0.43599999, 0)
+    e2006Theme.Size = UDim2.new(0, 89, 0, 31)
+    e2006Theme.Font = Enum.Font.GothamBold
+    e2006Theme.Text = '2006 Music'
+    e2006Theme.TextColor3 = Color3.fromRGB(0, 0, 0)
+    e2006Theme.TextScaled = true
+    e2006Theme.TextSize = 14.000
+    e2006Theme.TextWrapped = true
+    e2006Theme.MouseButton1Down:connect(function()
+        --Made by Servano
 
-for index, CHILD in pairs(CHARACTER:GetChildren()) do
-	if CHILD:IsA("BasePart") then
-		local BITS = Instance.new("ParticleEmitter")
-		BITS.Name = "Bits"
-		BITS.Speed = NumberRange.new(0, 0)
-		BITS.Rotation = NumberRange.new(0, 359)
-		BITS.Color = ColorSequence.new(Color3.new(0.0901961, 0.0862745, 0.156863),Color3.new(0.0901961, 0.0862745, 0.156863))
-		BITS.Texture = "rbxasset://textures/particles/fire_main.dds"
-		BITS.Transparency = NumberSequence.new(1,0.6593406200408936,0.39560437202453613,0.2252746820449829,0.23076921701431274,0.43406593799591064,1)
-		BITS.ZOffset = -1
-		BITS.Size = NumberSequence.new(0.12499988079071045,0)
-		BITS.Acceleration = Vector3.new(0, 5, 0)
-		BITS.Lifetime = NumberRange.new(0.20000000298023224, 1)
-		BITS.Rate = 65
-		BITS.RotSpeed = NumberRange.new(-25, 25)
-		BITS.Parent = CHILD
-		BITS.Enabled = true
-	end
-end
-for _, c in pairs(CHARACTER:GetDescendants()) do
-	if c:IsA("BasePart") then c.Locked = false end
-end
+        local s = Instance.new('Sound')
 
-local SWORD = Instance.new("Part", CHARACTER)
-SWORD.CastShadow = true
-SWORD.Color = Color3.fromRGB(0,0,0)
-SWORD.Material = Enum.Material.Slate
-SWORD.Size = Vector3.new(2, 5.925, 0.25)
-SWORD.CanCollide = false
-SWORD.CanQuery = true
-SWORD.CanTouch = true
-SWORD.Massless = true
+        s.Name = 'Sound'
+        s.SoundId = 'http://www.roblox.com/asset/?id=1987072964'
+        s.Volume = 1
+        s.Pitch = 1
+        s.Looped = true
+        s.archivable = false
 
-local Mesh = Instance.new("SpecialMesh", SWORD)
-Mesh.MeshId = "rbxassetid://500489601"
-Mesh.Scale = Vector3.new(0.01,0.01,0.01)
+        s.Parent = game.Workspace
 
-local Attachment1 = Instance.new("Attachment", SWORD)
-Attachment1.Position = Vector3.new(-0.2, 2.55, 0)
-local Attachment2 = Instance.new("Attachment", SWORD)
-Attachment2.Position = Vector3.new(-0.3, -0.65, 0)
+        wait(1)
 
-local GRIPC0 = CF(0,-0.9,0)*ANGLES(RAD(90),RAD(90),0)
-local HOLD = IT("ManualWeld")
-HOLD.Part0 = RIGHTARM
-HOLD.Part1 = SWORD
-HOLD.C0 = GRIPC0
-HOLD.C1 = CF(0,-SWORD.Size.Y/3,0)
-HOLD.Parent = RIGHTARM
-HOLD.Name = "GripWeld"
+        s:play()
+    end)
+    ForceField.Name = 'ForceField'
+    ForceField.Parent = Frame
+    ForceField.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+    ForceField.Position = UDim2.new(0.693121672, 0, 0.648000002, 0)
+    ForceField.Size = UDim2.new(0, 89, 0, 34)
+    ForceField.Font = Enum.Font.GothamBold
+    ForceField.Text = 'FF'
+    ForceField.TextColor3 = Color3.fromRGB(0, 0, 0)
+    ForceField.TextScaled = true
+    ForceField.TextSize = 14.000
+    ForceField.TextWrapped = true
+    ForceField.MouseButton1Down:connect(function()
+        -- Gui to Lua
+        -- Version: 3.
+        -- Instances:
 
-local TRAIL = Instance.new("Trail", SWORD)
-TRAIL.Attachment0 = Attachment1
-TRAIL.Attachment1 = Attachment2
-TRAIL.Color = ColorSequence.new(Color3.new(0.745098, 0, 0.0117647),Color3.new(0, 0, 0))
-TRAIL.Enabled = false
-TRAIL.Texture = "rbxassetid://1978704853"
-TRAIL.TextureLength = 0.625
-TRAIL.Transparency = NumberSequence.new(0,1)
-TRAIL.MinLength = 0
-TRAIL.Lifetime = 0.23000000417232513
-TRAIL.WidthScale = NumberSequence.new(2,2)
+        local ForceFieldGUI = Instance.new('ScreenGui')
+        local ForceFieldGUI_2 = Instance.new('TextButton')
+        local ForceFieldOFF = Instance.new('TextButton')
+        local ForceFieldON = Instance.new('TextButton')
 
-local Hat = CHARACTER:FindFirstChild("K2")
-local Bullet = Global.RealChar and Global.RealChar:FindFirstChild("Bullet")
-if Hat and Hat:FindFirstChild("Handle") then
-	SWORD.Transparency = 1
-	Hat.Handle:BreakJoints()
-	if Global.AlignPart then
-		Global.AlignPart(Hat.Handle,SWORD, Vector3.new(0,-0.5,0), Vector3.new(-0, 0, -117))
-	end
-end
+        --Properties:
 
--- Abilities
-function Slash()
-	ATTACKING = true
-	for i=0, 0.2, 0.1 / ANIM_SPEED do
-		Swait()
-		ROOTJOINT.C0 = Clerp(ROOTJOINT.C0,ROOTC0 * CF(0, 0, 0) * ANGLES(RAD(0), RAD(0), RAD(-10)), 1.5 / ANIM_SPEED)
-		NECK.C0 = Clerp(NECK.C0, NECKC0 * CF(0, 0, 0 + ((1) - 1)) * ANGLES(RAD(-10), RAD(5), RAD(0)), 1.5 / ANIM_SPEED)
-		RIGHTSHOULDER.C0 = Clerp(RIGHTSHOULDER.C0, CF(1.5, 0.5, 0) * ANGLES(RAD(0), RAD(0), RAD(90)) * ANGLES(RAD(25), RAD(180), RAD(0)) * RIGHTSHOULDERC0, 2 / ANIM_SPEED)
-		HOLD.C0 = Clerp(HOLD.C0, GRIPC0 * CF(0,0,0) * ANGLES(RAD(0),RAD(0),RAD(85)), 2 / ANIM_SPEED)
-		LEFTSHOULDER.C0 = Clerp(LEFTSHOULDER.C0, CF(-1.5, 0.5, 0) * ANGLES(RAD(-5), RAD(-10), RAD(0)) * LEFTSHOULDERC0, 1.5 / ANIM_SPEED)
-		RIGHTHIP.C0 = Clerp(RIGHTHIP.C0, CF(1, -1, 0) * ANGLES(RAD(0), RAD(85), RAD(0)) * ANGLES(RAD(-1), RAD(0), RAD(0)), 1.5 / ANIM_SPEED)
-		LEFTHIP.C0 = Clerp(LEFTHIP.C0, CF(-1, -1, 0) * ANGLES(RAD(0), RAD(-80), RAD(0)) * ANGLES(RAD(-3), RAD(0), RAD(0)), 1.5 / ANIM_SPEED)
-	end
-	TRAIL.Enabled = true
-	NewSound({ID = 211059653,PARENT = SWORD,VOLUME = 2,PITCH = 0.7,LOOP = false,MAXDISTANCE = 100,EMITTERSIZE = 15,PLAYING = true,PLAYONREMOVE = false,DOESDEBRIS = true})
-	for i=0, 0.1, 0.1 / ANIM_SPEED do
-		Swait()
-		ROOTJOINT.C0 = Clerp(ROOTJOINT.C0,ROOTC0 * CF(0, 0, 0) * ANGLES(RAD(0), RAD(0), RAD(10)), 1.5 / ANIM_SPEED)
-		NECK.C0 = Clerp(NECK.C0, NECKC0 * CF(0, 0, 0 + ((1) - 1)) * ANGLES(RAD(-10), RAD(5), RAD(-10)), 1.5 / ANIM_SPEED)
-		RIGHTSHOULDER.C0 = Clerp(RIGHTSHOULDER.C0, CF(1.1, 0.5, -0.85) * ANGLES(RAD(0), RAD(0), RAD(-90)) * RIGHTSHOULDERC0, 0.65 / ANIM_SPEED)
-		HOLD.C0 = Clerp(HOLD.C0, GRIPC0 * CF(0,0,0) * ANGLES(RAD(0),RAD(0),RAD(85)), 0.75 / ANIM_SPEED)
-		LEFTSHOULDER.C0 = Clerp(LEFTSHOULDER.C0, CF(-1.5, 0.5, -0.3) * ANGLES(RAD(-5), RAD(-10), RAD(20)) * LEFTSHOULDERC0, 1.5 / ANIM_SPEED)
-		RIGHTHIP.C0 = Clerp(RIGHTHIP.C0, CF(1, -1, 0) * ANGLES(RAD(0), RAD(100), RAD(0)) * ANGLES(RAD(-1), RAD(0), RAD(0)), 1.5 / ANIM_SPEED)
-		LEFTHIP.C0 = Clerp(LEFTHIP.C0, CF(-1, -1, 0) * ANGLES(RAD(0), RAD(-60), RAD(0)) * ANGLES(RAD(-3), RAD(0), RAD(0)), 1.5 / ANIM_SPEED)
-	end
-	for index, CHILD in pairs(workspace:GetChildren()) do
-		if CHILD:FindFirstChildOfClass("Humanoid") and CHILD ~= CHARACTER then
-			local HUMAN = CHILD:FindFirstChildOfClass("Humanoid")
-			local ROOT2 = HUMAN:FindFirstChild("Torso") or HUMAN:FindFirstChild("UpperTorso")
-			if ROOT2 and HUMAN.Health > 0 then
-				if (ROOT2.Position - ROOT.CFrame*CF(0,0,-2).p).Magnitude < 4.5 then
-					local HEAD2 = CHILD:FindFirstChild("Head")
-					if HEAD2 and HEAD2:FindFirstChild("face") then
-						HEAD2.face.Texture = "http://www.roblox.com/asset/?id=145854465"
-						HEAD2.face.Transparency = 0.5
-					end
-					Dismember(CHILD)
-					NewSound({ID = 264486467,PARENT = ROOT2,VOLUME = 2,PITCH = 0.7,LOOP = false,MAXDISTANCE = 100,EMITTERSIZE = 15,PLAYING = true,PLAYONREMOVE = false,DOESDEBRIS = true})
-					for i = 1, 7 do
-						OofOuchBlood(ROOT2.Position,CF(ROOT2.Position)*ANGLES(0,RAD(MRANDOM(0,359)),0)*CF(0,1,-1).p,45)
-					end
-					coroutine.resume(coroutine.create(function()
-						for i = 1, 25 do
-							SpawnPuddle(ROOT2.Position,CHILD,false)
-							Swait()
-						end
-					end))
-				end
-			end
-		end
-	end
-	for i=0, 0.3, 0.1 / ANIM_SPEED do
-		Swait()
-		ROOTJOINT.C0 = Clerp(ROOTJOINT.C0,ROOTC0 * CF(0, 0, 0) * ANGLES(RAD(0), RAD(0), RAD(10)), 1.5 / ANIM_SPEED)
-		NECK.C0 = Clerp(NECK.C0, NECKC0 * CF(0, 0, 0 + ((1) - 1)) * ANGLES(RAD(-10), RAD(5), RAD(-10)), 1.5 / ANIM_SPEED)
-		RIGHTSHOULDER.C0 = Clerp(RIGHTSHOULDER.C0, CF(1.1, 0.5, -0.85) * ANGLES(RAD(0), RAD(0), RAD(-90)) * RIGHTSHOULDERC0, 0.65 / ANIM_SPEED)
-		HOLD.C0 = Clerp(HOLD.C0, GRIPC0 * CF(0,0,0) * ANGLES(RAD(0),RAD(0),RAD(85)), 0.75 / ANIM_SPEED)
-		LEFTSHOULDER.C0 = Clerp(LEFTSHOULDER.C0, CF(-1.5, 0.5, -0.3) * ANGLES(RAD(-5), RAD(-10), RAD(20)) * LEFTSHOULDERC0, 1.5 / ANIM_SPEED)
-		RIGHTHIP.C0 = Clerp(RIGHTHIP.C0, CF(1, -1, 0) * ANGLES(RAD(0), RAD(100), RAD(0)) * ANGLES(RAD(-1), RAD(0), RAD(0)), 1.5 / ANIM_SPEED)
-		LEFTHIP.C0 = Clerp(LEFTHIP.C0, CF(-1, -1, 0) * ANGLES(RAD(0), RAD(-60), RAD(0)) * ANGLES(RAD(-3), RAD(0), RAD(0)), 1.5 / ANIM_SPEED)
-	end
-	TRAIL.Enabled = false
-	ATTACKING = false
-end
+        ForceFieldGUI.Name = 'ForceFieldGUI'
+        ForceFieldGUI.Parent = game.Players.LocalPlayer:WaitForChild(
+            'PlayerGui'
+        )
 
-function Shriek()
-	ROOT.Anchored = true
-	ATTACKING = true
-	for i=0, 0.15, 0.1 / ANIM_SPEED do
-		Swait()
-		ROOTJOINT.C0 = Clerp(ROOTJOINT.C0,ROOTC0 * CF(0, 0, -0.2) * ANGLES(RAD(0), RAD(0), RAD(10)), 2 / ANIM_SPEED)
-		NECK.C0 = Clerp(NECK.C0, NECKC0 * CF(0, 0, 0 + ((1) - 1)) * ANGLES(RAD(25), RAD(5), RAD(0)), 2 / ANIM_SPEED)
-		RIGHTSHOULDER.C0 = Clerp(RIGHTSHOULDER.C0, CF(1.5, 0.7, 0) * ANGLES(RAD(25), RAD(15), RAD(0)) * RIGHTSHOULDERC0, 2 / ANIM_SPEED)
-		HOLD.C0 = Clerp(HOLD.C0, GRIPC0 * CF(0,0,0) * ANGLES(RAD(-5),RAD(0),RAD(0)), 2 / ANIM_SPEED)
-		LEFTSHOULDER.C0 = Clerp(LEFTSHOULDER.C0, CF(-1.5, 0.5, -0.3) * ANGLES(RAD(45), RAD(-10), RAD(25)) * LEFTSHOULDERC0, 2 / ANIM_SPEED)
-		RIGHTHIP.C0 = Clerp(RIGHTHIP.C0, CF(1, -0.8, -0.4) * ANGLES(RAD(0), RAD(65), RAD(0)) * ANGLES(RAD(-5), RAD(0), RAD(-20)), 2 / ANIM_SPEED)
-		LEFTHIP.C0 = Clerp(LEFTHIP.C0, CF(-1, -0.8, -0.4) * ANGLES(RAD(0), RAD(-100), RAD(0)) * ANGLES(RAD(-1), RAD(0), RAD(20)), 2 / ANIM_SPEED)
-	end
-	local FACE = IT("Attachment",HEAD)
-	Speak(2466752906)
-	CameraShake(ROOT.Position,65,8,150)
-	for i=0, 1.75, 0.1 / ANIM_SPEED do
-		Swait()
-		for index, CHILD in pairs(workspace:GetChildren()) do
-			if CHILD:FindFirstChildOfClass("Humanoid") and CHILD ~= CHARACTER then
-				local HUMAN = CHILD:FindFirstChildOfClass("Humanoid")
-				local ROOT2 = CHILD:FindFirstChild("Torso") or CHILD:FindFirstChild("UpperTorso")
-				if ROOT2 and HUMAN.Health > 0 and CHILD:FindFirstChild("Head") then
-					if (ROOT2.Position - ROOT.Position).Magnitude < 45 then
-						local HED = CHILD:FindFirstChild("Head")
-						Dismember(CHILD)
-						for i = 1, 7 do
-							OofOuchBlood(HED.Position,CF(HED.Position)*ANGLES(0,RAD(MRANDOM(0,359)),0)*CF(0,1,-1).p,45)
-						end
-						NewSound({ID = 264486467,PARENT = ROOT2,VOLUME = 2,PITCH = 0.7,LOOP = false,MAXDISTANCE = 100,EMITTERSIZE = 15,PLAYING = true,PLAYONREMOVE = false,DOESDEBRIS = true})
-						coroutine.resume(coroutine.create(function()
-							for i = 1, 8 do
-								SpawnPuddle(ROOT2.Position+VT(0,1,0),CHILD,false)
-								Swait()
-							end
-						end))
-						HED:Destroy()
-					end
-				end
-			end
-		end
-		ROOTJOINT.C0 = Clerp(ROOTJOINT.C0,ROOTC0 * CF(0, 0, 0) * ANGLES(RAD(0), RAD(0), RAD(10)), 0.5 / ANIM_SPEED)
-		NECK.C0 = Clerp(NECK.C0, NECKC0 * CF(0, 0, 0 + ((1) - 1)) * ANGLES(RAD(-25+MRANDOM(-5,5)), RAD(5+MRANDOM(-5,5)), RAD(MRANDOM(-5,5))), 0.5 / ANIM_SPEED)
-		RIGHTSHOULDER.C0 = Clerp(RIGHTSHOULDER.C0, CF(1.5, 0.5, 0) * ANGLES(RAD(25), RAD(15), RAD(0)) * RIGHTSHOULDERC0, 0.5 / ANIM_SPEED)
-		HOLD.C0 = Clerp(HOLD.C0, GRIPC0 * CF(0,0,0) * ANGLES(RAD(-5),RAD(0),RAD(0)), 0.5 / ANIM_SPEED)
-		LEFTSHOULDER.C0 = Clerp(LEFTSHOULDER.C0, CF(-1.5, 0.5, -0.3) * ANGLES(RAD(45+MRANDOM(-5,5)), RAD(-10+MRANDOM(-5,5)), RAD(-25+MRANDOM(-5,5))) * ANGLES(RAD(-75), RAD(0), RAD(0)) * LEFTSHOULDERC0, 0.5 / ANIM_SPEED)
-		RIGHTHIP.C0 = Clerp(RIGHTHIP.C0, CF(1, -1, 0) * ANGLES(RAD(0), RAD(65), RAD(0)) * ANGLES(RAD(-5), RAD(0), RAD(0)), 0.5 / ANIM_SPEED)
-		LEFTHIP.C0 = Clerp(LEFTHIP.C0, CF(-1, -1, 0) * ANGLES(RAD(0), RAD(-100), RAD(0)) * ANGLES(RAD(-1), RAD(0), RAD(0)), 0.5 / ANIM_SPEED)
-	end
-	Debris:AddItem(FACE,1)
-	ATTACKING = false
-	ROOT.Anchored = false
-end
+        ForceFieldGUI_2.Name = 'ForceFieldGUI'
+        ForceFieldGUI_2.Parent = ForceFieldGUI
+        ForceFieldGUI_2.BackgroundColor3 = Color3.fromRGB(0, 255, 255)
+        ForceFieldGUI_2.BackgroundTransparency = 0.300
+        ForceFieldGUI_2.BorderColor3 = Color3.fromRGB(245, 244, 247)
+        ForceFieldGUI_2.BorderSizePixel = 0
+        ForceFieldGUI_2.Position = UDim2.new(0, 0, 0, 240)
+        ForceFieldGUI_2.Size = UDim2.new(0, 100, 0, 20)
+        ForceFieldGUI_2.Text = 'ForceField'
+        ForceFieldGUI_2.TextColor3 = Color3.fromRGB(17, 17, 17)
+        ForceFieldGUI_2.TextTransparency = 0.300
 
-local M = NewSound({ID = 2598782592,PARENT = ROOT,VOLUME = 1.5,PITCH = 0.4,LOOP = true,MAXDISTANCE = 300,EMITTERSIZE = 300,PLAYING = true,PLAYONREMOVE = false,DOESDEBRIS = true})
-M.Name = "BGM_MUSIC"
+        ForceFieldOFF.Name = 'ForceFieldOFF'
+        ForceFieldOFF.Parent = ForceFieldGUI
+        ForceFieldOFF.BackgroundColor3 = Color3.fromRGB(253, 253, 253)
+        ForceFieldOFF.BackgroundTransparency = 0.300
+        ForceFieldOFF.BorderColor3 = Color3.fromRGB(245, 244, 247)
+        ForceFieldOFF.BorderSizePixel = 0
+        ForceFieldOFF.Position = UDim2.new(0, 0, 0, 280)
+        ForceFieldOFF.Size = UDim2.new(0, 100, 0, 20)
+        ForceFieldOFF.Visible = false
+        ForceFieldOFF.Text = 'Off'
+        ForceFieldOFF.TextColor3 = Color3.fromRGB(17, 17, 17)
 
-table.insert(Events, MOUSE.Button1Down:Connect(function()
-	if ATTACKING == false then
-		if SUBMERGED == false then
-			MOUSEHOLD = true
-			Slash()
-		end
-	end
-end))
-table.insert(Events, MOUSE.Button1Up:Connect(function()
-	MOUSEHOLD = false
-end))
-table.insert(Events, MOUSE.KeyUp:Connect(function()
-	KEYHOLD = false
-end))
-table.insert(Events, MOUSE.KeyDown:Connect(function(V2)
-	if ATTACKING == false and ANIM ~= "Sit" then
-		KEYHOLD = true
-		if V2 == "g" and SUBMERGED == false then
-			Shriek()
-		elseif V2 == "q" then
-			if SUBMERGED == false then
-				SUBMERGED = true
-			else
-				ROOT.Anchored = false
-				SUBMERGED = false
-				ROOT.CFrame = ROOT.CFrame*CF(0,3,0)
-			end
-		elseif (V2 == "w" or V2 == "s" or V2 == "a" or V2 == "d") and SUBMERGED == true then
-			local offset = CF(0,0,0)
-			if V2 == "w" then offset = CF(0,0,-0.5) elseif V2 == "s" then offset = CF(0,0,0.25) elseif V2 == "a" then offset = CF(-0.1,0,0) elseif V2 == "d" then offset = CF(0.1,0,0) end
-			repeat
-				ROOT.CFrame = CF(ROOT.Position,VT(MOUSEPOS.X,ROOT.Position.Y,MOUSEPOS.Z))*offset
-				Swait()
-			until KEYHOLD == false or SUBMERGED == false or ATTACKING == true
-		end
-	end
-end))
+        ForceFieldON.Name = 'ForceFieldON'
+        ForceFieldON.Parent = ForceFieldGUI
+        ForceFieldON.BackgroundColor3 = Color3.fromRGB(253, 253, 253)
+        ForceFieldON.BackgroundTransparency = 0.300
+        ForceFieldON.BorderColor3 = Color3.fromRGB(245, 244, 247)
+        ForceFieldON.BorderSizePixel = 0
+        ForceFieldON.Position = UDim2.new(0, 0, 0, 260)
+        ForceFieldON.Size = UDim2.new(0, 100, 0, 20)
+        ForceFieldON.Visible = false
+        ForceFieldON.Text = 'On'
+        ForceFieldON.TextColor3 = Color3.fromRGB(17, 17, 17)
 
-local SINE_LOOP = 0
-RunService.Stepped:Connect(function()
-	if Global.Stopped then M:Destroy() return end
-	Swait()
-	SINE_LOOP = SINE_LOOP + CHANGE
-	local TORSOVELOCITY = (ROOT.Velocity * VT(1, 0, 1)).magnitude
-	local HITFLOOR = Raycast(ROOT.Position, (CF(ROOT.Position, ROOT.Position + VT(0, -1, 0))).lookVector, 4+HUM.HipHeight, CHARACTER)
-	local WALKSPEEDVALUE = 10
-	local SITTING = HUM.Sit
-	
-	if ANIM == "Walk" and TORSOVELOCITY > 1 and ATTACKING == false and SITTING == false then
-		ROOTJOINT.C1 = Clerp(ROOTJOINT.C1, ROOTC0 * CF(0, 0, -0.015 * COS(SINE_LOOP / (WALKSPEEDVALUE / 2))) * ANGLES(RAD(0), RAD(0), RAD(0)), 2 * (HUM.WalkSpeed / 16) / ANIM_SPEED)
-		NECK.C1 = Clerp(NECK.C1, CF(0, -0.5, 0) * ANGLES(RAD(-90), RAD(0), RAD(180)) * ANGLES(RAD(2.5 * SIN(SINE_LOOP / (WALKSPEEDVALUE / 2))), RAD(0), RAD(0) - HEAD.RotVelocity.Y / 30), 0.2 * (HUM.WalkSpeed / 16) / ANIM_SPEED)
-		RIGHTHIP.C1 = Clerp(RIGHTHIP.C1, CF(0.5, 0.875 - 0.3 * SIN(SINE_LOOP / WALKSPEEDVALUE), -0.5 * COS(SINE_LOOP / WALKSPEEDVALUE) +0.2+ 0.2 * COS(SINE_LOOP / WALKSPEEDVALUE)) * ANGLES(RAD(0), RAD(90), RAD(0)) * ANGLES(RAD(0), RAD(0), RAD(35 * COS(SINE_LOOP / WALKSPEEDVALUE))), 0.6 / ANIM_SPEED)
-		LEFTHIP.C1 = Clerp(LEFTHIP.C1, CF(-0.5, 0.875 + 0.3 * SIN(SINE_LOOP / WALKSPEEDVALUE), 0.5 * COS(SINE_LOOP / WALKSPEEDVALUE) +0.2+ -0.2 * COS(SINE_LOOP / WALKSPEEDVALUE)) * ANGLES(RAD(0), RAD(-90), RAD(0)) * ANGLES(RAD(0), RAD(0), RAD(35 * COS(SINE_LOOP / WALKSPEEDVALUE))), 0.6 / ANIM_SPEED)
-	else
-		ROOTJOINT.C1 = Clerp(ROOTJOINT.C1, ROOTC0 * CF(0, 0, 0) * ANGLES(RAD(0), RAD(0), RAD(0)), 0.2 / ANIM_SPEED)
-		NECK.C1 = Clerp(NECK.C1, CF(0, -0.5, 0) * ANGLES(RAD(-90), RAD(0), RAD(180)) * ANGLES(RAD(0), RAD(0), RAD(0)), 0.2 / ANIM_SPEED)
-		RIGHTHIP.C1 = Clerp(RIGHTHIP.C1, CF(0.5, 1, 0) * ANGLES(RAD(0), RAD(90), RAD(0)) * ANGLES(RAD(0), RAD(0), RAD(0)), 0.2 / ANIM_SPEED)
-		LEFTHIP.C1 = Clerp(LEFTHIP.C1, CF(-0.5, 1, 0) * ANGLES(RAD(0), RAD(-90), RAD(0)) * ANGLES(RAD(0), RAD(0), RAD(0)), 0.2 / ANIM_SPEED)
-	end
-	
-	if SITTING == false then
-		if HITFLOOR and HITFLOOR.Instance then
-			if SUBMERGED == false then
-				HUM.JumpPower = 50
-				HUM.WalkSpeed = 8
-				if TORSOVELOCITY < 1 then
-					ANIM = "Idle"
-					if ATTACKING == false then
-						ROOTJOINT.C0 = Clerp(ROOTJOINT.C0,ROOTC0 * CF(0, 0, 0) * ANGLES(RAD(0), RAD(0), RAD(10)), 0.5 / ANIM_SPEED)
-						NECK.C0 = Clerp(NECK.C0, NECKC0 * CF(0, 0, 0 + ((1) - 1)) * ANGLES(RAD(-10), RAD(5), RAD(0)), 0.5 / ANIM_SPEED)
-						RIGHTSHOULDER.C0 = Clerp(RIGHTSHOULDER.C0, CF(1.5, 0.5, 0) * ANGLES(RAD(25), RAD(15), RAD(0)) * RIGHTSHOULDERC0, 0.5 / ANIM_SPEED)
-						HOLD.C0 = Clerp(HOLD.C0, GRIPC0 * CF(0,0,0) * ANGLES(RAD(-5),RAD(0),RAD(0)), 0.5 / ANIM_SPEED)
-						LEFTSHOULDER.C0 = Clerp(LEFTSHOULDER.C0, CF(-1.5, 0.5, 0) * ANGLES(RAD(-10), RAD(-10), RAD(0)) * LEFTSHOULDERC0, 0.5 / ANIM_SPEED)
-						RIGHTHIP.C0 = Clerp(RIGHTHIP.C0, CF(1, -1, 0) * ANGLES(RAD(0), RAD(65), RAD(0)) * ANGLES(RAD(-5), RAD(0), RAD(0)), 0.5 / ANIM_SPEED)
-						LEFTHIP.C0 = Clerp(LEFTHIP.C0, CF(-1, -1, 0) * ANGLES(RAD(0), RAD(-100), RAD(0)) * ANGLES(RAD(-1), RAD(0), RAD(0)), 0.5 / ANIM_SPEED)
-					end
-				else
-					ANIM = "Walk"
-					if ATTACKING == false then
-						ROOTJOINT.C0 = Clerp(ROOTJOINT.C0,ROOTC0 * CF(0, 0, -0.05) * ANGLES(RAD(5), RAD(0), RAD(0)), 0.25 / ANIM_SPEED)
-						NECK.C0 = Clerp(NECK.C0, NECKC0 * CF(0, 0, 0 + ((1) - 1)) * ANGLES(RAD(5 - 1 * SIN(SINE_LOOP / (WALKSPEEDVALUE / 2))), RAD(0), RAD(0)), 0.25 / ANIM_SPEED)
-						RIGHTSHOULDER.C0 = Clerp(RIGHTSHOULDER.C0, CF(1.5, 0.5-0.015 * COS(SINE_LOOP / (WALKSPEEDVALUE / 2)), 0) * ANGLES(RAD(25), RAD(20), RAD(5)) * RIGHTSHOULDERC0, 0.75 / ANIM_SPEED)
-						HOLD.C0 = Clerp(HOLD.C0, GRIPC0 * CF(0,0,0) * ANGLES(RAD(0),RAD(0),RAD(5)), 0.5 / ANIM_SPEED)
-						LEFTSHOULDER.C0 = Clerp(LEFTSHOULDER.C0, CF(-1.45, 0.5-0.015 * SIN(SINE_LOOP / (WALKSPEEDVALUE / 2)), -0.5) * ANGLES(RAD(95), RAD(-5), RAD(-5)) * LEFTSHOULDERC0, 0.75 / ANIM_SPEED)
-						RIGHTHIP.C0 = Clerp(RIGHTHIP.C0, CF(1 , -1, 0) * ANGLES(RAD(0), RAD(80), RAD(0)) * ANGLES(RAD(-2), RAD(0), RAD(-15)), 2 / ANIM_SPEED)
-						LEFTHIP.C0 = Clerp(LEFTHIP.C0, CF(-1, -1, 0) * ANGLES(RAD(0), RAD(-80), RAD(0)) * ANGLES(RAD(-2), RAD(0), RAD(15)), 2 / ANIM_SPEED)
-					end
-				end
-			else
-				HUM.JumpPower = 0
-				HUM.WalkSpeed = 0
-				MOUSEPOS = Mouse.Hit.Position
-				ANIM = "Submerged"
-				ROOT.Anchored = true
-				if ATTACKING == false then
-					ROOTJOINT.C0 = Clerp(ROOTJOINT.C0,ROOTC0 * CF(0, 0, -1.5) * ANGLES(RAD(90), RAD(0), RAD(0)), 0.25 / ANIM_SPEED)
-					NECK.C0 = Clerp(NECK.C0, NECKC0 * CF(0, 0, 0 + ((1) - 1)) * ANGLES(RAD(5), RAD(0), RAD(0)), 0.25 / ANIM_SPEED)
-					RIGHTSHOULDER.C0 = Clerp(RIGHTSHOULDER.C0, CF(1.5, 0.5, 0) * ANGLES(RAD(0), RAD(0), RAD(0)) * RIGHTSHOULDERC0, 0.75 / ANIM_SPEED)
-					HOLD.C0 = Clerp(HOLD.C0, GRIPC0 * CF(0,0,0) * ANGLES(RAD(0),RAD(0),RAD(90)), 0.5 / ANIM_SPEED)
-					LEFTSHOULDER.C0 = Clerp(LEFTSHOULDER.C0, CF(-1.5, 0.5, 0) * ANGLES(RAD(0), RAD(0), RAD(0)) * LEFTSHOULDERC0, 0.75 / ANIM_SPEED)
-					RIGHTHIP.C0 = Clerp(RIGHTHIP.C0, CF(1 , -1, 0) * ANGLES(RAD(0), RAD(90), RAD(0)) * ANGLES(RAD(0), RAD(0), RAD(0)), 2 / ANIM_SPEED)
-					LEFTHIP.C0 = Clerp(LEFTHIP.C0, CF(-1, -1, 0) * ANGLES(RAD(0), RAD(-90), RAD(0)) * ANGLES(RAD(0), RAD(0), RAD(0)), 2 / ANIM_SPEED)
-				end
-				ROOT.CFrame = CF(HITFLOOR.Position+VT(0,0.05,0))*ANGLES(0,RAD(ROOT.Orientation.Y),0)
-			end
-		else
-			SUBMERGED = false
-			ANIM = "Midair"
-			if ATTACKING == false then
-				ROOT.Anchored = false
-				ROOTJOINT.C0 = Clerp(ROOTJOINT.C0, ROOTC0 * CF(0, 0, 0) * ANGLES(RAD(-10), RAD(0), RAD(0)), 1 / ANIM_SPEED)
-				NECK.C0 = Clerp(NECK.C0, NECKC0 * CF(0, 0 , 0 + ((1) - 1)) * ANGLES(RAD(20), RAD(0), RAD(0)), 1 / ANIM_SPEED)
-				RIGHTSHOULDER.C0 = Clerp(RIGHTSHOULDER.C0, CF(1.5, 0.5, 0) * ANGLES(RAD(-25), RAD(0), RAD(15)) * RIGHTSHOULDERC0, 1 / ANIM_SPEED)
-				HOLD.C0 = Clerp(HOLD.C0, GRIPC0 * CF(0,0,0) * ANGLES(RAD(0),RAD(0),RAD(0)), 0.5 / ANIM_SPEED)
-				LEFTSHOULDER.C0 = Clerp(LEFTSHOULDER.C0, CF(-1.5, 0.5, 0) * ANGLES(RAD(-25), RAD(0), RAD(-15)) * LEFTSHOULDERC0, 1 / ANIM_SPEED)
-				RIGHTHIP.C0 = Clerp(RIGHTHIP.C0, CF(1, -1, 0) * ANGLES(RAD(0), RAD(90), RAD(0)) * ANGLES(RAD(0), RAD(0), RAD(20)), 1 / ANIM_SPEED)
-				LEFTHIP.C0 = Clerp(LEFTHIP.C0, CF(-1, -1, 0) * ANGLES(RAD(0), RAD(-90), RAD(0)) * ANGLES(RAD(0), RAD(0), RAD(10)), 1 / ANIM_SPEED)
-			end
-		end
-	else
-		SUBMERGED = false
-		ANIM = "Sit"
-		if ATTACKING == false then
-			ROOTJOINT.C0 = Clerp(ROOTJOINT.C0,ROOTC0 * CF(0, 0, -0.5) * ANGLES(RAD(0), RAD(0), RAD(0)), 1.25 / ANIM_SPEED)
-			NECK.C0 = Clerp(NECK.C0, NECKC0 * CF(0, 0, 0 + ((1) - 1)) * ANGLES(RAD(0), RAD(0), RAD(0)), 1.25 / ANIM_SPEED)
-			RIGHTSHOULDER.C0 = Clerp(RIGHTSHOULDER.C0, CF(1.5, 0.65, 0) * ANGLES(RAD(50), RAD(10), RAD(-45))*CF(0,-0.25,0) * RIGHTSHOULDERC0, 1.25 / ANIM_SPEED)
-			LEFTSHOULDER.C0 = Clerp(LEFTSHOULDER.C0, CF(-1.5, 0.65, 0) * ANGLES(RAD(50), RAD(-10), RAD(45))*CF(0,-0.25,0) * LEFTSHOULDERC0, 1.25 / ANIM_SPEED)
-			RIGHTHIP.C0 = Clerp(RIGHTHIP.C0, CF(1, -0.25, -1) * ANGLES(RAD(0), RAD(90), RAD(0)) * ANGLES(RAD(0), RAD(0), RAD(10)), 1.25 / ANIM_SPEED)
-			LEFTHIP.C0 = Clerp(LEFTHIP.C0, CF(-1, -0.25, -1) * ANGLES(RAD(0), RAD(-90), RAD(0)) * ANGLES(RAD(0), RAD(0), RAD(-10)), 1.25 / ANIM_SPEED)
-		end
-	end
+        -- Scripts:
+
+        local function DVAWVL_fake_script() -- ForceFieldGUI_2.Script
+            local script = Instance.new('Script', ForceFieldGUI_2)
+
+            function onClicked(GUI)
+                h = script.Parent.Parent.Parent.Parent.Character:findFirstChild(
+                    'Humanoid'
+                )
+                if h ~= nil then
+                    script.Parent.Parent.ForceFieldOFF.Visible = true
+                    script.Parent.Parent.ForceFieldON.Visible = true
+                else
+                    return
+                end
+            end
+            script.Parent.MouseButton1Click:connect(onClicked)
+        end
+        coroutine.wrap(DVAWVL_fake_script)()
+        local function HYECSMJ_fake_script() -- ForceFieldOFF.Script
+            local script = Instance.new('Script', ForceFieldOFF)
+
+            function onClicked(GUI)
+                f = script.Parent.Parent.Parent.Parent.Character:findFirstChild(
+                    'ForceField'
+                )
+                if f ~= nil then
+                    f:remove()
+                else
+                    return
+                end
+            end
+            script.Parent.MouseButton1Click:connect(onClicked)
+        end
+        coroutine.wrap(HYECSMJ_fake_script)()
+        local function LOYRXPU_fake_script() -- ForceFieldOFF.Script
+            local script = Instance.new('Script', ForceFieldOFF)
+
+            function onClicked(GUI)
+                h = script.Parent.Parent.Parent.Parent.Character:findFirstChild(
+                    'Humanoid'
+                )
+                if h ~= nil then
+                    script.Parent.Parent.ForceFieldOFF.Visible = false
+                    script.Parent.Parent.ForceFieldON.Visible = false
+                else
+                    return
+                end
+            end
+            script.Parent.MouseButton1Click:connect(onClicked)
+        end
+        coroutine.wrap(LOYRXPU_fake_script)()
+        local function PFEVNBW_fake_script() -- ForceFieldON.Script
+            local script = Instance.new('Script', ForceFieldON)
+
+            function onClicked(GUI)
+                h = script.Parent.Parent.Parent.Parent.Character:findFirstChild(
+                    'Humanoid'
+                )
+                if h ~= nil then
+                    FF = Instance.new('ForceField')
+                    FF.Parent = script.Parent.Parent.Parent.Parent.Character
+                else
+                    return
+                end
+            end
+            script.Parent.MouseButton1Click:connect(onClicked)
+        end
+        coroutine.wrap(PFEVNBW_fake_script)()
+        local function FNHQ_fake_script() -- ForceFieldON.Script
+            local script = Instance.new('Script', ForceFieldON)
+
+            function onClicked(GUI)
+                h = script.Parent.Parent.Parent.Parent.Character:findFirstChild(
+                    'Humanoid'
+                )
+                if h ~= nil then
+                    script.Parent.Parent.ForceFieldOFF.Visible = false
+                    script.Parent.Parent.ForceFieldON.Visible = false
+                else
+                    return
+                end
+            end
+            script.Parent.MouseButton1Click:connect(onClicked)
+        end
+        coroutine.wrap(FNHQ_fake_script)()
+    end)
+    -- Scripts:
+
+    local function QFCS_fake_script() -- Frame.Dragify
+        local script = Instance.new('LocalScript', Frame)
+
+        local UIS = game:GetService('UserInputService')
+        function dragify(Frame)
+            dragToggle = nil
+            local dragSpeed = 0
+            dragInput = nil
+            dragStart = nil
+            local dragPos = nil
+            function updateInput(input)
+                local Delta = input.Position - dragStart
+                local Position = UDim2.new(
+                    startPos.X.Scale,
+                    startPos.X.Offset + Delta.X,
+                    startPos.Y.Scale,
+                    startPos.Y.Offset + Delta.Y
+                )
+                game
+                    :GetService('TweenService')
+                    :Create(Frame, TweenInfo.new(0.25), { Position = Position })
+                    :Play()
+            end
+            Frame.InputBegan:Connect(function(input)
+                if
+                    (
+                        input.UserInputType
+                            == Enum.UserInputType.MouseButton1
+                        or input.UserInputType == Enum.UserInputType.Touch
+                    ) and UIS:GetFocusedTextBox() == nil
+                then
+                    dragToggle = true
+                    dragStart = input.Position
+                    startPos = Frame.Position
+                    input.Changed:Connect(function()
+                        if input.UserInputState == Enum.UserInputState.End then
+                            dragToggle = false
+                        end
+                    end)
+                end
+            end)
+            Frame.InputChanged:Connect(function(input)
+                if
+                    input.UserInputType == Enum.UserInputType.MouseMovement
+                    or input.UserInputType == Enum.UserInputType.Touch
+                then
+                    dragInput = input
+                end
+            end)
+            game
+                :GetService('UserInputService').InputChanged
+                :Connect(function(input)
+                    if input == dragInput and dragToggle then
+                        updateInput(input)
+                    end
+                end)
+        end
+
+        dragify(script.Parent)
+    end
+    coroutine.wrap(QFCS_fake_script)()
 end)
+
+Credits.Name = 'Credits'
+Credits.Parent = MainFrame
+Credits.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+Credits.Size = UDim2.new(0, 269, 0, 50)
+Credits.Font = Enum.Font.SciFi
+Credits.Text = '1x1x1x1 Gui Launcher'
+Credits.TextColor3 = Color3.fromRGB(0, 0, 0)
+Credits.TextSize = 14.000
+
+MadeBy.Name = 'MadeBy'
+MadeBy.Parent = MainFrame
+MadeBy.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+MadeBy.Position = UDim2.new(0, 0, 0.840425551, 0)
+MadeBy.Size = UDim2.new(0, 269, 0, 30)
+MadeBy.Font = Enum.Font.SciFi
+MadeBy.Text = 'By Avali'
+MadeBy.TextColor3 = Color3.fromRGB(0, 0, 0)
+MadeBy.TextSize = 14.000
+
+frame = script.Parent.MainFrame
+frame.Draggable = true
+frame.Active = true
+frame.Selectable = true
